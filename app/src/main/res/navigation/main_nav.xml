@@ -11,34 +11,25 @@
         android:label="splash"
         tools:layout="@layout/splash" >
         <action
-            android:id="@+id/action_splash_to_home"
-            app:destination="@id/home2"
-            app:enterAnim="@anim/nav_default_enter_anim"
-            app:exitAnim="@anim/nav_default_exit_anim"
-            app:popEnterAnim="@anim/nav_default_pop_enter_anim"
-            app:popExitAnim="@anim/nav_default_pop_exit_anim"
-            app:popUpTo="@id/splash"
-            app:popUpToInclusive="true" />
+            android:id="@+id/action_splash_to_allProducts"
+            app:destination="@id/allProducts" />
     </fragment>
     <fragment
-        android:id="@+id/home2"
-        android:name="dev.sanjaygangwar.tempproject.ui.fragment.home.Home"
-        android:label="home"
-        tools:layout="@layout/home" >
+        android:id="@+id/allProducts"
+        android:name="dev.sanjaygangwar.tempproject.ui.fragment.AllProducts.AllProducts"
+        android:label="fragment_all_products"
+        tools:layout="@layout/fragment_all_products" >
         <action
-            android:id="@+id/action_home2_to_setting"
-            app:destination="@id/setting" />
+            android:id="@+id/action_allProducts_to_productsDetailsPage"
+            app:destination="@id/productsDetailsPage" />
     </fragment>
     <fragment
-        android:id="@+id/setting"
-        android:name="dev.sanjaygangwar.tempproject.ui.fragment.setting.Setting"
-        android:label="setting"
-        tools:layout="@layout/setting">
-        <deepLink
-            android:id="@+id/deepLink"
-            app:uri="https://tempproject.sanjaygangwar.dev/setting/{userID}" />
-        <argument android:name="userData"
-            app:argType="dev.sanjaygangwar.tempproject.models.entity.Characters"
-            app:nullable="true" />
+        android:id="@+id/productsDetailsPage"
+        android:name="dev.sanjaygangwar.tempproject.ui.fragment.ProductDetails.ProductsDetailsPage"
+        android:label="fragment_products_details_page"
+        tools:layout="@layout/fragment_products_details_page" >
+        <argument
+            android:name="productID"
+            app:argType="integer" />
     </fragment>
 </navigation>

@@ -16,4 +16,16 @@ class Repository @Inject constructor(
         saveCallResult = { it.data.let { networkResponse -> localDataSource.insertAll(networkResponse) } }
     )
 
+
+    fun getAllProducts() = performGetOperation(
+        databaseQuery = {localDataSource.getAllProducts()},
+        networkCall ={ remoteDataSource.getALlProducts()},
+        saveCallResult = {it.let { it-> localDataSource.insertProductsList(it)}},
+    )
+
+    fun getProductDetails(id: Int) = performGetOperation(
+        databaseQuery = {localDataSource.getProduct(id)},
+        networkCall ={ remoteDataSource.getProductDetails(id)},
+        saveCallResult = {it.let { it-> localDataSource.insertProduct(it)}},
+    )
 }

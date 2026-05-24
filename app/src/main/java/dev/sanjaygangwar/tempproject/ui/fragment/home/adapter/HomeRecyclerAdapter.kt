@@ -6,18 +6,19 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import dev.sanjaygangwar.tempproject.databinding.CharacterItemBinding
 import dev.sanjaygangwar.tempproject.models.entity.Characters
+import dev.sanjaygangwar.tempproject.models.entity.Products
 
 class HomeRecyclerAdapter(
     private val context: Context, private val listener: onClickListner, private val flag: Boolean
 ) : RecyclerView.Adapter<HomeRecyclerViewHolder>() {
 
     interface onClickListner {
-        fun onItemCLicked(id: Characters)
+        fun onItemCLicked(id: Products)
     }
 
-    private val items = ArrayList<Characters>()
+    private val items = ArrayList<Products>()
 
-    fun setItems(items: ArrayList<Characters>) {
+    fun setItems(items: ArrayList<Products>) {
         this.items.clear()
         this.items.addAll(items)
         notifyDataSetChanged()

@@ -25,7 +25,7 @@ class Splash : BaseFragment<SplashBinding>(SplashBinding::inflate) {
 
     private suspend fun moveToHomeScreen() {
         runBlocking {
-            val action = SplashDirections.actionSplashToHome()
+            val action = SplashDirections.actionSplashToAllProducts()
             delay(1000)
             withContext(Dispatchers.Main) {
                 action.navigate()

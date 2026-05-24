@@ -5,6 +5,7 @@ import android.view.View
 import androidx.recyclerview.widget.RecyclerView
 import dev.sanjaygangwar.tempproject.databinding.CharacterItemBinding
 import dev.sanjaygangwar.tempproject.models.entity.Characters
+import dev.sanjaygangwar.tempproject.models.entity.Products
 
 
 class HomeRecyclerViewHolder(
@@ -14,16 +15,14 @@ class HomeRecyclerViewHolder(
     private val flag: Boolean
 ) : RecyclerView.ViewHolder(bind.root), View.OnClickListener {
 
-    private lateinit var items: Characters
+    private lateinit var items: Products
 
     init {
         bind.card.setOnClickListener(this)
     }
 
-    fun bind(data: Characters) {
+    fun bind(data: Products) {
         this.items = data
-        //bind data with ui
-        bind.name.text = items.name
     }
 
     override fun onClick(p0: View) {
